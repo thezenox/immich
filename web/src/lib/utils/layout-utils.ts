@@ -1,3 +1,4 @@
+import { getAlbumTileLayout } from '#lib/custom/album-tile-layout.ts';
 import type { TimelineAsset } from '#lib/managers/timeline-manager/types.ts';
 import { getAssetRatio } from '#lib/utils/asset-utils.ts';
 import { isTimelineAsset, isTimelineAssets } from '#lib/utils/timeline-util.ts';
@@ -29,6 +30,10 @@ export function getJustifiedLayoutFromAssets(
   assets: TimelineAsset[] | AssetResponseDto[],
   options: CommonLayoutOptions,
 ): CommonJustifiedLayout {
+  const albumTileLayout = isTimelineAssets(assets) && getAlbumTileLayout(assets, options, getJustifiedLayoutFromAssets);
+  if (albumTileLayout) {
+    return albumTileLayout;
+  }
   if (useWasm) {
     return isTimelineAssets(assets) ? wasmLayoutFromTimeline(assets, options) : wasmLayoutFromDto(assets, options);
   }
