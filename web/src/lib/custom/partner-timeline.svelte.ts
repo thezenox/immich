@@ -1,4 +1,4 @@
-import { getPartners, PartnerDirection, updatePartner, type PartnerResponseDto } from '@immich/sdk';
+import { PartnerDirection, getPartners, updatePartner, type PartnerResponseDto } from '@immich/sdk';
 
 // Custom patch, not part of upstream Immich (see FORK.md): quick switch for the partner assets in the main
 // timeline, the same setting as "Show in timeline" in the partner sharing settings.

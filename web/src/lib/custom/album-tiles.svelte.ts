@@ -1,12 +1,12 @@
-import { getAllAlbums, type AlbumResponseDto } from '@immich/sdk';
-import { SvelteMap } from 'svelte/reactivity';
-import { goto } from '$app/navigation';
 import { isAlbumTile } from '#lib/custom/album-tile-layout.ts';
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import type { TimelineDay } from '#lib/managers/timeline-manager/timeline-day.svelte.ts';
 import type { TimelineManager } from '#lib/managers/timeline-manager/timeline-manager.svelte.ts';
 import type { TimelineAsset } from '#lib/managers/timeline-manager/types.ts';
 import { Route } from '#lib/route.ts';
+import { getAllAlbums, type AlbumResponseDto } from '@immich/sdk';
+import { SvelteMap } from 'svelte/reactivity';
+import { goto } from '$app/navigation';
 
 // Custom patch, not part of upstream Immich (see FORK.md): the server collapses short albums in the main
 // timeline into their cover (see isAlbumTile); this finds the album of a tile and opens it on click.

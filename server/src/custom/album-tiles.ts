@@ -153,10 +153,8 @@ export const notInAlbumTile = (tiles: AlbumTiles) => sql<boolean>`not exists (
     )
 )`;
 
-/**
- * Ratio column of the time bucket: tile covers report their ratio negated. Real ratios are never negative, so the
- * web tells tiles apart by the sign and still knows the shape of the cover.
- */
+// Ratio column of the time bucket: tile covers report their ratio negated. Real ratios are never negative, so the
+// web tells tiles apart by the sign and still knows the shape of the cover.
 export const albumTileRatio = (tiles?: AlbumTiles) =>
   tiles?.coverIds.length
     ? sql`case when "cte"."id" = any(${uuidArray(tiles.coverIds)}) then -"cte"."ratio" else "cte"."ratio" end`

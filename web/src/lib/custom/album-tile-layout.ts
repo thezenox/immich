@@ -10,10 +10,8 @@ export const isAlbumTile = (asset: TimelineAsset) => asset.ratio < 0;
 type Position = { top: number; left: number; width: number; height: number };
 type Layout = (assets: TimelineAsset[], options: CommonLayoutOptions) => CommonJustifiedLayout;
 
-/**
- * At most half the row on wide screens (the full row on narrow ones) and 1.5 to 2.5 regular rows high, in the
- * shape of the cover where that fits, so the cover is cropped as little as possible. Portrait covers get a square.
- */
+// At most half the row on wide screens (the full row on narrow ones) and 1.5 to 2.5 regular rows high, in the
+// shape of the cover where that fits, so the cover is cropped as little as possible. Portrait covers get a square.
 const getTileSize = ({ rowWidth, rowHeight }: CommonLayoutOptions, asset: TimelineAsset) => {
   const maxWidth = rowWidth < 768 ? rowWidth : rowWidth / 2;
   const maxHeight = 2.5 * rowHeight;

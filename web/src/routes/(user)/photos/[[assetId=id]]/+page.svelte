@@ -107,7 +107,7 @@
     onThumbnailClick={albumTiles.onThumbnailClick}
   >
     {#snippet customThumbnailLayout(asset: TimelineAsset)}
-      {@const album = albumTiles.getAlbum(asset)}
+      {const album = albumTiles.getAlbum(asset)}
       {#if album}
         <AlbumTile {asset} {album} />
       {/if}
